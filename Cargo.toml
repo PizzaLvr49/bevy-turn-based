@@ -1,0 +1,22 @@
+[package]
+name = "bevy-turn-based"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+bevy = { version = "0.18.1", features = ["2d"], default-features = false }
+
+[profile.release]
+opt-level = 3
+debug = false
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[features]
+default = []
+dev = ["bevy/dynamic_linking", "bevy/debug"]
